@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>Updraft</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span id="app-name">Updraft</span></div>
+    <div class="status" id="status"><span class="dot"></span><span id="status-text">Ready</span></div>
+    <button class="icon" id="open-settings" title="Settings" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <section id="setup" class="card hidden">
+    <h2>Two permissions first</h2>
+    <p class="muted">macOS asks you to allow these before any app can see the screen or use the keyboard and pointer.</p>
+    <div class="perm"><span>Screen Recording</span><span id="perm-screen" class="pill">checking</span><button data-perm="screen">Open settings</button></div>
+    <div class="perm"><span>Accessibility</span><span id="perm-access" class="pill">checking</span><button data-perm="accessibility">Open settings</button></div>
+    <p class="muted small">After allowing them, quit and reopen the app. If you start it from Terminal, allow Terminal instead.</p>
+    <button id="recheck" class="secondary">Check again</button>
+  </section>
+
+  <main id="feed" class="feed" aria-live="polite">
+    <div class="empty" id="empty">
+      <p class="big">What should I do on your Mac?</p>
+      <p class="muted">For example: "Make a folder on my Desktop called Invoices and move every PDF from Downloads with 'invoice' in its name into it."</p>
+      <p class="muted small">Press <kbd>⌥ Space</kbd> anywhere to bring me back. <kbd>⌘ ⇧ Esc</kbd> stops a task.</p>
+    </div>
+  </main>
+
+  <form id="composer" class="composer">
+    <textarea id="task" rows="2" placeholder="Describe a task…" autofocus></textarea>
+    <div class="row">
+      <span class="muted small" id="mode-label"></span>
+      <button type="button" id="stop" class="danger hidden">Stop</button>
+      <button type="submit" id="go" class="primary">Run</button>
+    </div>
+  </form>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+      <label>AI service
+        <select id="provider"></select>
+      </label>
+      <label>Model
+        <div class="row tight"><input id="model" list="model-list" placeholder="model name" /><button type="button" id="load-models" class="secondary">List</button></div>
+        <datalist id="model-list"></datalist>
+      </label>
+      <label id="baseurl-row">Service address
+        <input id="baseurl" placeholder="https://…/v1" />
+      </label>
+      <label id="key-row">API key
+        <input id="apikey" type="password" autocomplete="off" placeholder="Paste a key to save it" />
+        <span class="muted small" id="key-state"></span>
+      </label>
+      <label>How careful
+        <select id="mode">
+          <option value="careful">Careful: ask before every step that changes anything</option>
+          <option value="balanced">Balanced: ask before commands, file changes and sending</option>
+          <option value="autopilot">Autopilot: ask only before sending, buying or deleting</option>
+        </select>
+      </label>
+      <div class="row tight">
+        <label>Step limit <input id="maxsteps" type="number" min="5" max="300" /></label>
+        <label>Effort (Claude)
+          <select id="effort"><option>low</option><option>medium</option><option>high</option></select>
+        </label>
+      </div>
+      <div class="row tight">
+        <label>Open shortcut <input id="summon" /></label>
+        <label>Stop shortcut <input id="stopkey" /></label>
+      </div>
+      <p class="error small" id="settings-error"></p>
+      <div class="row end">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button id="save" value="default" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+html, body { margin: 0; background: transparent; overflow: hidden; }
+body { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; padding: 6px; }
+.bar {
+  -webkit-app-region: drag;
+  display: flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 8px 0 14px; border-radius: 24px;
+  background: rgba(24, 26, 28, 0.88); color: #f2f2f2;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.logo { width: 14px; height: 14px; border-radius: 50%; flex: none;
+  background: conic-gradient(from 200deg, #5cc3a9, #b5eadb, #5cc3a9); animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.waiting .logo { animation: none; background: #f0b45c; }
+button { -webkit-app-region: no-drag; font: inherit; border: none; border-radius: 16px; padding: 6px 14px;
+  background: #ef7b67; color: white; cursor: pointer; }
